@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shoyo_FX, video editor</title>
+<meta name="description" content="Hemanth M edits documentaries, news explainers, shorts and AI video as Shoyo_FX.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#films">Skip to films</a>
+
+<header class="nav glass" id="nav">
+  <a href="#top" class="nav-mark" aria-label="Shoyo_FX, top of page"><img src="img/mark.png" alt="" width="46" height="28"></a>
+  <nav aria-label="Main">
+    <a href="#films">Films</a><a href="#shorts">Shorts</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="stage" id="stage" aria-label="Showreel">
+    <div class="pin">
+      <video id="reel" src="reel/reel.mp4" poster="reel/reel.jpg" muted loop playsinline autoplay preload="auto" aria-label="Showreel, no sound"></video>
+      <canvas id="cam" aria-hidden="true"></canvas>
+      <div class="hero" id="hero">
+        <h1>Precise edits.</h1>
+        <p>Documentaries, explainers, shorts and AI&nbsp;video, edited by Hemanth&nbsp;M.</p>
+      </div>
+      <div class="strip-wrap" id="stripWrap">
+        <p id="shotName" aria-live="off"></p>
+        <div class="strip" id="strip" role="slider" tabindex="0" aria-label="Scrub the showreel" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><i id="head"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare wrap" id="edit">
+    <h2>From rough cut to finished film.</h2>
+    <p class="lede">The same twelve seconds, with the same timing. Drag across to see what the edit adds.</p>
+    <div class="cmp" id="cmp">
+      <canvas id="cmpCanvas" width="1280" height="720"></canvas>
+      <video id="cmpVideo" src="reel/compare.mp4" muted loop playsinline preload="metadata" hidden></video>
+      <span class="cmp-l">Rough cut</span><span class="cmp-r">Finished</span>
+      <div class="cmp-line" id="cmpLine" role="slider" tabindex="0" aria-label="Compare rough cut and finished film" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><b class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></b></div>
+    </div>
+  </section>
+
+  <section class="films" id="films">
+    <div class="wrap films-head">
+      <h2>Films</h2>
+      <div class="filters" id="filters" role="group" aria-label="Show films by type"></div>
+    </div>
+    <div class="rail" id="rail" tabindex="-1"></div>
+    <div class="wrap rail-nav">
+      <button id="prev" aria-label="Previous film"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="next" aria-label="Next film"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <section class="shorts" id="shorts">
+    <div class="wrap"><h2>Shorts</h2><p class="lede">Built for a phone held upright. Tap one to watch it.</p></div>
+    <div class="phones" id="phones"></div>
+  </section>
+
+  <section class="tools wrap" id="tools">
+    <h2>What I work in.</h2>
+    <div id="toolList"></div>
+  </section>
+
+  <section class="about wrap" id="about">
+    <h2>I’m Hemanth, a video editor with 3+&nbsp;years of&nbsp;experience.</h2>
+  </section>
+
+  <section class="contact wrap" id="contact">
+    <img src="img/logo.png" alt="Shoyo_FX, precise edits" width="326" height="253" loading="lazy">
+    <h2>Have footage? Send it over.</h2>
+    <p class="ways"><a class="btn" id="mail"></a><button class="link" id="copy">Copy email</button><a class="link" id="tel"></a></p>
+  </section>
+</main>
+
+<footer class="wrap"><p>© 2026 Hemanth M, Shoyo_FX. Films belong to QubeTV Real Education and Sravani’s POV.</p></footer>
+
+<dialog id="player" aria-label="Film player">
+  <button class="pl-x glass" id="plClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="pl-frame" id="plFrame"><div id="plVideo"></div></div>
+  <p class="pl-cap"><span id="plTitle"></span><a class="link" id="plLink" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="glassDefs"></defs></svg>
+<script src="js/content.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
